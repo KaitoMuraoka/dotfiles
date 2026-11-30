@@ -46,7 +46,21 @@ brew install swiftformat swiftlint
 gh extension install seachicken/gh-poi
 ```
 
-### 5. シンボリックリンクの設定
+### 5. 設定ファイルの生成
+
+`.zshrc` と `.gitconfig` は、`src/*.md` から [Entangled](https://entangled.github.io/) で `build/` に生成します。
+
+```sh
+brew install uv
+uv tool install entangled-cli
+cd ~/dotfiles && entangled tangle
+```
+
+`src/*.md` を編集したら `entangled tangle` を再実行します。
+`entangled watch` を起動しておくと、保存のたびに自動で生成されます。
+`build/` 側を直接編集した場合は、`entangled stitch` で `src/*.md` に書き戻します。
+
+### 6. シンボリックリンクの設定
 
 以下のコードブロックをコピーしてターミナルで実行すると、すべての設定ファイルがシンボリックリンクで同期されます。
 
@@ -78,7 +92,7 @@ ln -sf ~/dotfiles/.claude/statusline-usage.sh ~/.claude/statusline-usage.sh
 ln -sf ~/dotfiles/.aerospace.toml ~/.aerospace.toml
 ```
 
-### 6. Claude Code スキルのインストール
+### 7. Claude Code スキルのインストール
 
 `.claude/CLAUDE.md` は、日本語の文章を出力するときに [yomiyasu](https://github.com/nanaism/yomiyasu) スキルで推敲するよう指示しています。
 スキルが入っていなければこの指示は無視されます。
