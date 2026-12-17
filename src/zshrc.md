@@ -170,6 +170,8 @@ abbr -S -q nd='nvim ~/dotfiles/'
 abbr -S -q nz='nvim ~/dotfiles/.zshrc && source ~/.zshrc'
 abbr -S -q ng='nvim ~/dotfiles/.gitconfig && source ~/.gitconfig'
 abbr -S -q nn='cd ~/.config/nvim && nvim .'
+abbr -S -q no='nvim ~/Library/Mobile\ Documents/com~apple~CloudDocs/Obsidian/'
+abbr -S -q obs='open -a Obsidian'
 
 abbr -S -q pathcheck='echo $PATH'
 ```
